@@ -1,0 +1,234 @@
+:root {
+  --primary: #4a6fa5;
+  --primary-dark: #3a5a8a;
+  --secondary: #6c8ebf;
+  --bg: #f5f7fa;
+  --white: #ffffff;
+  --text: #2c3e50;
+  --border: #d1d9e6;
+  --shadow: 0 2px 8px rgba(74, 111, 165, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 2rem 0;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+nav {
+  background: var(--white);
+  padding: 1rem 0;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-box {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 250px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.search-box button, .view-buttons button, .tafsir-filter {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+.search-box button:hover, .view-buttons button:hover, .tafsir-filter:hover {
+  background: var(--primary-dark);
+}
+
+.view-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.view-buttons button.active {
+  background: var(--primary-dark);
+  font-weight: bold;
+}
+
+#surahSelector {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+#surahSelector select {
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+  margin-left: 0.5rem;
+  min-width: 250px;
+}
+
+.view {
+  display: none;
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+  min-height: 400px;
+}
+
+.view.active {
+  display: block;
+}
+
+.mushaf-header, .section-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.mushaf-content {
+  font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade', serif;
+  font-size: 1.8rem;
+  line-height: 2.5;
+  text-align: right;
+  direction: rtl;
+  padding: 1.5rem;
+  background: #fafbfc;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.ayat {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed #e0e6ed;
+}
+
+.ayat-number {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  margin-left: 10px;
+  font-family: sans-serif;
+}
+
+.terjemah-ayat, .tafsir-ayat {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f8f9fc;
+  border-radius: 6px;
+  border-left: 4px solid var(--primary);
+}
+
+.tafsir-filters {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.tafsir-filter.active {
+  background: var(--primary-dark);
+  font-weight: bold;
+}
+
+.source-links {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f0f4f9;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.source-link {
+  display: inline-block;
+  margin: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.source-link:hover {
+  background: var(--primary-dark);
+}
+
+footer {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .mushaf-content {
+    font-size: 1.4rem;
+  }
+  header h1 {
+    font-size: 1.8rem;
+  }
+}
