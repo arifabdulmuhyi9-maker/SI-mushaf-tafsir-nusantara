@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tafsir Digital Indonesia - Al-Qur'an & Tafsir Nusantara</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Tafsir Digital Indonesia</h1>
+      <p>Al-Qur'an, Terjemahan, & Tafsir Ulama Nusantara</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container nav-container">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari surah atau ayat (contoh: Al-Fatihah atau 1:1)">
+        <button id="searchBtn">Cari</button>
+      </div>
+      <div class="view-buttons">
+        <button id="btnMushaf" class="active">Mushaf</button>
+        <button id="btnTerjemah">Terjemahan</button>
+        <button id="btnTafsir">Tafsir</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="surahSelector">
+      <label for="surahSelect">Pilih Surah:</label>
+      <select id="surahSelect"></select>
+    </div>
+
+    <section id="mushafView" class="view active">
+      <div class="mushaf-header">
+        <h2 id="mushafSurahName">Al-Fatihah</h2>
+        <p id="mushafInfo">Surah 1 • 7 Ayat • Makkiyah</p>
+      </div>
+      <div id="mushafContent" class="mushaf-content"></div>
+    </section>
+
+    <section id="terjemahView" class="view">
+      <div class="section-header">
+        <h2>Terjemahan Bahasa Indonesia</h2>
+        <p id="terjemahInfo">Surah Al-Fatihah</p>
+      </div>
+      <div id="terjemahContent"></div>
+    </section>
+
+    <section id="tafsirView" class="view">
+      <div class="section-header">
+        <h2>Tafsir</h2>
+        <div class="tafsir-filters">
+          <button class="tafsir-filter active" data-tafsir="azhar">Tafsir Al-Azhar</button>
+          <button class="tafsir-filter" data-tafsir="misbah">Tafsir Al-Misbah</button>
+          <button class="tafsir-filter" data-tafsir="kemenag">Tafsir Kemenag</button>
+        </div>
+      </div>
+      <div id="tafsirContent"></div>
+      <div class="source-links">
+        <p><strong>Sumber Lengkap (PDF Internet Archive):</strong></p>
+        <a href="https://archive.org/details/tafsir-al-azhar-10" target="_blank" class="source-link">Tafsir Al-Azhar (Hamka)</a>
+        <a href="https://archive.org/details/tafsir-al-mishbah-prof-dr.-m.-quraish-shihab-" target="_blank" class="source-link">Tafsir Al-Misbah (Quraish Shihab)</a>
+        <a href="https://archive.org/details/kemenag-al-quran-dan-tafsirnya" target="_blank" class="source-link">Tafsir Kemenag</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Website Digitalisasi Al-Qur'an • Tafsir Ulama Indonesia (Al-Azhar, Al-Misbah, Kemenag)</p>
+      <p>Dibuat untuk tugas UAS Matkul Digitalisasi Al-Qur'an</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
