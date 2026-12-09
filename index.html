@@ -3,76 +3,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tafsir Digital Indonesia - Al-Qur'an & Tafsir Nusantara</title>
+  <meta name="description" content="Tafsir Nusantara adalah ruang belajar Al-Qur'an digital yang menyajikan teks Arab, terjemahan bahasa Indonesia, dan ruang kajian tafsir ulama Indonesia.">
+  <meta name="theme-color" content="#123f35">
+  <title>Tafsir Nusantara | Al-Qur'an dan Tafsir Indonesia</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>Tafsir Digital Indonesia</h1>
-      <p>Al-Qur'an, Terjemahan, & Tafsir Ulama Nusantara</p>
+  <header class="site-header">
+    <div class="topbar container">
+      <a class="brand" href="./" aria-label="Tafsir Nusantara beranda">
+        <span class="brand-mark" aria-hidden="true">۞</span>
+        <span class="brand-copy"><strong>Tafsir Nusantara</strong><small>Al-Qur'an · Terjemahan · Tafsir</small></span>
+      </a>
+      <span class="header-tag"><span class="status-dot"></span> Ruang belajar Al-Qur'an digital</span>
+    </div>
+    <div class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">DIGITALISASI AL-QUR'AN</p>
+        <h1>Mendekatkan diri dengan Al-Qur'an, <em>memahami</em> maknanya.</h1>
+        <p class="hero-description">Baca ayat Al-Qur'an, pelajari terjemahannya, dan telusuri khazanah tafsir para ulama Indonesia dalam satu ruang belajar.</p>
+      </div>
+      <div class="hero-stats" aria-label="Statistik Al-Qur'an">
+        <div class="stat-card"><strong id="statSurah">114</strong><span>Surah</span></div>
+        <div class="stat-card"><strong id="statAyah">6.236</strong><span>Ayat</span></div>
+        <div class="stat-card"><strong>30</strong><span>Juz</span></div>
+      </div>
+      <div class="hero-pattern" aria-hidden="true">۞</div>
     </div>
   </header>
 
-  <nav>
-    <div class="container nav-container">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Cari surah atau ayat (contoh: Al-Fatihah atau 1:1)">
-        <button id="searchBtn">Cari</button>
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <div class="view-tabs" role="tablist" aria-label="Pilihan tampilan">
+        <button class="view-tab active" type="button" data-view="mushaf" role="tab" aria-selected="true">Mushaf</button>
+        <button class="view-tab" type="button" data-view="terjemah" role="tab" aria-selected="false">Terjemahan</button>
+        <button class="view-tab" type="button" data-view="tafsir" role="tab" aria-selected="false">Tafsir</button>
       </div>
-      <div class="view-buttons">
-        <button id="btnMushaf" class="active">Mushaf</button>
-        <button id="btnTerjemah">Terjemahan</button>
-        <button id="btnTafsir">Tafsir</button>
-      </div>
+      <form class="search-box" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">Cari surah atau ayat</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Cari surah atau ayat, contoh: Al-Baqarah atau 2:255" autocomplete="off">
+        <button type="submit">Cari</button>
+      </form>
     </div>
   </nav>
 
-  <main class="container">
-    <div id="surahSelector">
-      <label for="surahSelect">Pilih Surah:</label>
-      <select id="surahSelect"></select>
-    </div>
-
-    <section id="mushafView" class="view active">
-      <div class="mushaf-header">
-        <h2 id="mushafSurahName">Al-Fatihah</h2>
-        <p id="mushafInfo">Surah 1 • 7 Ayat • Makkiyah</p>
+  <main class="container main-content">
+    <section class="reader-toolbar" aria-label="Navigasi surah">
+      <div class="surah-picker">
+        <label for="surahSelect">Pilih surah</label>
+        <select id="surahSelect" disabled><option>Memuat data Al-Qur'an...</option></select>
       </div>
-      <div id="mushafContent" class="mushaf-content"></div>
+      <div class="surah-controls">
+        <button id="prevSurah" class="outline-button" type="button" disabled>← Sebelumnya</button>
+        <button id="nextSurah" class="outline-button" type="button" disabled>Berikutnya →</button>
+      </div>
     </section>
 
-    <section id="terjemahView" class="view">
-      <div class="section-header">
-        <h2>Terjemahan Bahasa Indonesia</h2>
-        <p id="terjemahInfo">Surah Al-Fatihah</p>
-      </div>
-      <div id="terjemahContent"></div>
-    </section>
+    <div id="appStatus" class="app-status" role="status">Sedang memuat 114 surah dan 6.236 ayat...</div>
 
-    <section id="tafsirView" class="view">
-      <div class="section-header">
-        <h2>Tafsir</h2>
-        <div class="tafsir-filters">
-          <button class="tafsir-filter active" data-tafsir="azhar">Tafsir Al-Azhar</button>
-          <button class="tafsir-filter" data-tafsir="misbah">Tafsir Al-Misbah</button>
-          <button class="tafsir-filter" data-tafsir="kemenag">Tafsir Kemenag</button>
+    <section id="mushafView" class="view-panel active" aria-labelledby="mushafTitle">
+      <div class="surah-heading">
+        <div>
+          <p class="eyebrow dark-eyebrow">AL-QUR'AN AL-KARIM</p>
+          <h2 id="mushafTitle">Al-Fatihah</h2>
+          <p id="mushafMeta" class="surah-meta">Surah 1 · 7 ayat</p>
         </div>
+        <div class="surah-arabic-name" id="surahArabicName" lang="ar" dir="rtl">الفاتحة</div>
       </div>
-      <div id="tafsirContent"></div>
-      <div class="source-links">
-        <p><strong>Sumber Lengkap (PDF Internet Archive):</strong></p>
-        <a href="https://archive.org/details/tafsir-al-azhar-10" target="_blank" class="source-link">Tafsir Al-Azhar (Hamka)</a>
-        <a href="https://archive.org/details/tafsir-al-mishbah-prof-dr.-m.-quraish-shihab-" target="_blank" class="source-link">Tafsir Al-Misbah (Quraish Shihab)</a>
-        <a href="https://archive.org/details/kemenag-al-quran-dan-tafsirnya" target="_blank" class="source-link">Tafsir Kemenag</a>
+      <div class="reading-note"><span class="note-icon">✦</span><span>Teks Arab dan transliterasi ditampilkan sesuai data yang tersedia. Gunakan menu Terjemahan untuk membaca arti ayat.</span></div>
+      <div id="mushafContent" class="verse-list"></div>
+    </section>
+
+    <section id="terjemahView" class="view-panel" aria-labelledby="translationTitle">
+      <div class="section-heading">
+        <p class="eyebrow dark-eyebrow">MAKNA AYAT</p>
+        <h2 id="translationTitle">Terjemahan Bahasa Indonesia</h2>
+        <p id="terjemahMeta" class="section-subtitle">Surah Al-Fatihah</p>
+      </div>
+      <div id="terjemahContent" class="translation-list"></div>
+    </section>
+
+    <section id="tafsirView" class="view-panel" aria-labelledby="tafsirTitle">
+      <div class="section-heading">
+        <p class="eyebrow dark-eyebrow">KHAZANAH TAFSIR INDONESIA</p>
+        <h2 id="tafsirTitle">Penafsiran Al-Qur'an</h2>
+        <p id="tafsirMeta" class="section-subtitle">Pilih sumber tafsir untuk melihat informasi dan status materi.</p>
+      </div>
+      <div class="tafsir-tabs" role="tablist" aria-label="Pilih kitab tafsir">
+        <button class="tafsir-tab active" type="button" data-tafsir="azhar" role="tab" aria-selected="true">Tafsir Al-Azhar</button>
+        <button class="tafsir-tab" type="button" data-tafsir="misbah" role="tab" aria-selected="false">Tafsir Al-Mishbah</button>
+        <button class="tafsir-tab" type="button" data-tafsir="kemenag" role="tab" aria-selected="false">Tafsir Kemenag</button>
+      </div>
+      <article class="tafsir-card" aria-live="polite">
+        <div class="tafsir-card-mark">۞</div>
+        <p class="eyebrow dark-eyebrow" id="tafsirAuthorLabel">KARYA BUYA HAMKA</p>
+        <h3 id="tafsirSourceTitle">Tafsir Al-Azhar</h3>
+        <p id="tafsirAuthor" class="tafsir-author">Prof. Dr. H. Abdul Malik Karim Amrullah (Hamka)</p>
+        <div class="tafsir-divider"></div>
+        <p id="tafsirDescription" class="tafsir-description"></p>
+        <div class="content-warning">
+          <strong>Catatan pengembangan materi</strong>
+          <p>Materi penafsiran per ayat belum dimasukkan ke dalam basis data website ini. Bagian ini sengaja tidak diisi dengan teks rekaan. Penafsiran akan ditambahkan setelah isi kitab, jilid, halaman, dan sumbernya diperiksa agar kutipan serta atribusinya akurat.</p>
+        </div>
+        <a id="tafsirSourceLink" class="source-button" href="#" target="_blank" rel="noopener noreferrer">Lihat sumber digital ↗</a>
+      </article>
+      <p class="tafsir-current-reference" id="tafsirCurrentReference">Surah yang sedang dibaca: Al-Fatihah.</p>
+    </section>
+
+    <section class="data-credit">
+      <div class="credit-icon">i</div>
+      <div>
+        <strong>Catatan sumber data</strong>
+        <p>Teks Arab, transliterasi, terjemahan, catatan kaki, nomor halaman, dan juz pada versi ini dimuat dari berkas data yang disertakan dalam proyek. Identitas edisi dan izin penggunaan perlu dicocokkan dengan sumber asal sebelum publikasi akademik final.</p>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <p>Website Digitalisasi Al-Qur'an • Tafsir Ulama Indonesia (Al-Azhar, Al-Misbah, Kemenag)</p>
-      <p>Dibuat untuk tugas UAS Matkul Digitalisasi Al-Qur'an</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Tafsir Nusantara</strong><p>Proyek UAS · Mata Kuliah Digitalisasi Al-Qur'an</p></div>
+      <p>Belajar, membaca, dan memahami Al-Qur'an.</p>
     </div>
   </footer>
 
